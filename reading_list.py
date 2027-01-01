@@ -133,8 +133,8 @@ class ReadingList (QWidget):
             status_value = self.status_line.currentText()
 
             add_item(self.session, self.table, 
-                     name_value, author_value, cpage_value, 
-                     tpage_value, filetype_value, status_value)
+                     name=name_value, author=author_value, current_page=cpage_value, 
+                     total_pages=tpage_value, file_type=filetype_value, status=status_value)
           
             # items = get_items(self.session, self.table)
       
@@ -149,11 +149,15 @@ class ReadingList (QWidget):
             self.status_line.setCurrentIndex(0)
              
       def edit_entry(self):
-
             name_value = self.name_line.text()
+            author_value = self.author_line.text()
             cpage_value = self.cpage_line.value()
+            tpage_value = self.tpage_line.value()
+            filetype_value = self.filetype_line.currentText()
+            status_value = self.status_line.currentText()
 
-            edit_item(self.session, self.table, name_value, cpage_value)
+            edit_item(self.session, self.table, name_value, 'name', author=author_value, 
+                      current_page=cpage_value, total_pages=tpage_value, file_type=filetype_value, status=status_value)
             # get_items(self.session, self.table)
             self.display_table()
 
@@ -161,7 +165,7 @@ class ReadingList (QWidget):
 
             name_value = self.name_line.text()
              
-            delete_item(self.session, self.table, name_value)
+            delete_item(self.session, self.table, name_value, 'name')
             # get_items(self.session, self.table)
             self.table_object.clearContents()
             self.display_table()

@@ -3,8 +3,6 @@ from typing import Optional
 from sqlalchemy import create_engine, String, Text, select, ForeignKey, Integer
 from sqlalchemy.orm import DeclarativeBase, Session, mapped_column, Mapped, relationship
 
-engine = create_engine("sqlite:///db.readinglist")
-
 class Base(DeclarativeBase):
     pass
 
@@ -21,5 +19,12 @@ class Book(Base):
     def __repr__(self):
         return f"Book(id={self.name}, name={self.author})"
 
+# class Task(Base):
+#     __tablename__ = "TaskList"
 
+#     id: Mapped[int] = mapped_column(primary_key=True)
+#     to_do: Mapped[str] = mapped_column(Text)
+#     type: Mapped[str] = String(String(7)) # Personal, School, Work
+#     status: Mapped[int] = mapped_column() # Not Started, In Progress, Completed
+#     subtask_id: Mapped[int] = mapped_column()
 

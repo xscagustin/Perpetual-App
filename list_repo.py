@@ -4,10 +4,8 @@ from sqlalchemy import create_engine, String, Text, select, ForeignKey, Integer,
 from sqlalchemy.orm import DeclarativeBase, Session, mapped_column, Mapped, relationship
 from listclasses2 import Base
 
-def add_item(session, table: Base, name : str, author : str, current_page : int, 
-             total_pages : int, file_type : str, status : str):
-    new_book = table(name=name, author=author, current_page=current_page, 
-                     total_pages=total_pages, file_type=file_type, status=status)
+def add_item(session: Session, table: Base, **kwargs):
+    new_book = table(**kwargs)
     session.add(new_book)
     session.commit()
 
@@ -16,17 +14,16 @@ def get_items(session: Session, table: Base):
     items = session.execute(stmt).tuples().all()
     return items
 
-def delete_item(session : Session, table : Base, name: str):
+def delete_item(session : Session, table : Base, name: str, primary_key : str):
     stmt = (delete(table)
-            .where(table.name == name))
+            .where(getattr(table, primary_key) == name))
     session.execute(stmt)
     session.commit()
 
-def edit_item(session : Session, table : Base, name : str, cpage : int, tpage : int, status : str):
+def edit_item(session : Session, table : Base, name : str, primary_key : str, **kwargs):
     stmt = (update(table)
-            .where(table.name == name)
-            .values(current_page=cpage, total_pages=tpage, status=status)
-        )
+            .where(getattr(table, primary_key) == name)
+            .values(**kwargs))
     session.execute(stmt)
     session.commit()
 

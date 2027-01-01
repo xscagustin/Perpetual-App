@@ -37,7 +37,7 @@ if __name__ ==  "__main__":
     
     app = QApplication()
 
-    engine = create_engine("sqlite:///tables.db")
+    engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
 
     with Session(engine) as session:
